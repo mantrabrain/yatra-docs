@@ -21,6 +21,19 @@ This is the operator-facing release log for Yatra Free and Yatra Pro. The canoni
 
 ## Yatra Free
 
+### 3.3.1 — 29 November 2026
+
+Fix release after a full review of 3.3.0. Safe to update; update Yatra Pro to 3.3.1 too (either order).
+
+- **A payment could be recorded twice** when the customer's return from an online gateway and the gateway's notification arrived at the same moment. Payments for a booking are now recorded one at a time.
+- **Price by group size during a sale**: when the trip or a departure is on sale (or a departure is priced higher), the group prices move by the same proportion against the regular price, so a group never pays more per person than one traveller during a sale. See [Price by group size](/trip-creation#price-by-group-size). It is also kept when Pro Dynamic Pricing calculates from the regular price.
+- **Cheque and Bank Transfer**: the confirmation page no longer asks for the payment again once it is recorded; with Cheque the button says *Complete Booking*; a multi-line postal address keeps its line breaks in the email.
+- The **booking fee** is now the last line of the summary; long line names no longer run into the price on phones.
+- **Email brand colour** accepts `#fff` and `0d9488`; with a very light colour, links in emails are dark grey so they stay readable.
+- **Itinerary altitude**: adding activities to an existing day no longer clears its altitude; out-of-range values show an error.
+- **SliceWP**: deleting a booking rejects its pending commission.
+- Sites migrated from **Yatra 2.x**: a dismissible notice lists trips whose Book Now goes to a booking link kept from 2.x.
+
 ### 3.3.0 — 28 November 2026
 
 Feature release. Safe to update from 3.1.x and 3.2.x; no database changes for existing data. **New features are off until you set them up.** Three things change on their own: the checkout shows a progress bar, a trip's minimum and maximum age are checked against travellers' dates of birth, and trips migrated from Yatra 2.x with an external booking URL send customers to it again. Update Yatra and Yatra Pro in either order — the four new Pro modules need both on 3.3. Summary with screen paths: [New in Yatra 3.3](/whats-new-3-3).
@@ -495,6 +508,14 @@ Documentation-only release for the plugin directory listing; no code changes req
 For 2.x changelog entries, see the plugin's [GitHub releases](https://github.com/MantraBrain/yatra/releases).
 
 ## Yatra Pro
+
+### 3.3.1 — 29 November 2026
+
+- **Private Trips**: an unpaid private booking keeps the departure private for the unpaid-booking expiry time (24 hours when that is off), and for good once a payment is received — an unpaid Pay Later or cheque booking no longer closes a departure for ever. Not offered in a Multi-Trip Cart checkout; two checkouts of the same departure at once can't both get through. See [Private Trips](/modules/private-trips).
+- **Midtrans**: a total with cents is recorded as paid in full (it stayed "partly paid" by less than one rupiah).
+- **PayFast**: a notification for less than the amount asked is not credited. Set a passphrase — see [PayFast](/payment-settings).
+- **Countdown & Social Proof**: the popup shows only the first word of the first name.
+- **Guides & Resources**: inactive or hidden guides no longer appear in `{{departure_guides}}`.
 
 ### 3.3.0 — 28 November 2026
 

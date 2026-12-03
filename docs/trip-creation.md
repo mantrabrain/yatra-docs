@@ -175,7 +175,8 @@ A different price per person for bigger (or smaller) groups — for example *1 p
 
 How it works:
 
-- When the number of travellers in a booking falls in a row, that row's price is the **price per person** for the whole booking. It **replaces** the trip price above and any departure-specific prices.
+- When the number of travellers in a booking falls in a row, that row's price is the **price per person** for the whole booking, in place of the trip price above.
+- The rows are set against the trip's **regular price**. When the trip or a departure is on sale (or a departure is priced higher), the group prices move by the same proportion. Example: regular price 1,000, a row *2 or more: 900*, a departure on sale at 800 (20% off) → a group of two pays 720 each. So a group never pays more per person than one traveller during a sale (from Yatra 3.3.1; 3.3.0 used the row price as it was).
 - Dynamic pricing, discounts, coupons and tax still apply on top of it.
 - A group size that matches no row keeps the normal price. If rows overlap, the one with the lowest **From** is used.
 - Rows without a price above 0, or with **To** smaller than **From**, are dropped on save.

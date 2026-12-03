@@ -36,7 +36,9 @@ The fee is part of the booking total, so coupons, taxes, deposits and the invoic
 
 - While a private booking holds seats (pending, confirmed, processing, completed or on hold), its departure shows as **Sold out** to everyone else — on the trip page, the calendar and at checkout — and can't be booked, including from the admin booking form.
 - For a trip with time slots, the private booking takes its own time slot; the other slots that day stay open.
+- **Unpaid private bookings hold the departure for a limited time.** A private booking with nothing paid keeps its departure private for the **unpaid-booking expiry** time (<span class="screen-path">Settings → Booking → Booking Expiry & Reminders</span>; 24 hours when that is off). Once any payment is recorded — online, or a deposit you record on the booking — it stays private. This matters for Pay Later and cheque, which are never cancelled for being unpaid: without the limit, anyone could close a departure without paying. The checkout box tells the customer how long. From Yatra Pro 3.3.1. Developers: `yatra_private_trip_unpaid_hold_hours`, `yatra_private_trip_holds_departure`.
 - If the private booking is cancelled, refunded or expires unpaid, the departure opens again.
+- Not offered in a Multi-Trip Cart checkout. Two customers checking out the same departure at the same moment can't both get through (3.3.1).
 - The customer's own checkout still works after a failed payment (a retry from the same browser session isn't blocked).
 - A departure that already has a booking can't be made private. This is checked again when the customer clicks Pay, in case someone booked in the meantime.
 

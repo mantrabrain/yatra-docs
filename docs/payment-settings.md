@@ -640,7 +640,7 @@ Cards, Instant EFT, SnapScan, Zapper and more. ZAR only.
 
 1. For testing, create a free sandbox account at <https://sandbox.payfast.co.za>. For live, use your PayFast account.
 2. In **Settings → Integration**, copy the **Merchant ID** and **Merchant Key** into Yatra.
-3. If a **Salt passphrase** is set there, enter exactly the same one in Yatra (`passphrase`). If it doesn't match, PayFast shows "Generated signature does not match submitted signature".
+3. Set a **Salt passphrase** there (recommended) and enter exactly the same one in Yatra (`passphrase`). If it doesn't match, PayFast shows "Generated signature does not match submitted signature". Without a passphrase the payment form's signature can be recalculated in the customer's browser; from Yatra Pro 3.3.1 Yatra also refuses a notification for less than the amount it asked for.
 
 There's nothing else to set up: Yatra tells PayFast where to send its payment notification (ITN) with every payment. Yatra accepts a notification only if its signature matches **and** PayFast confirms it is genuine.
 

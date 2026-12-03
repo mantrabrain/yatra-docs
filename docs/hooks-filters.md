@@ -534,6 +534,13 @@ Hooks added in Yatra 3.3 / Yatra Pro 3.3. Without code using them, nothing chang
 | `slicewp_referrer_affiliate_id_yatra` | filter | `(int $affiliateId, int $bookingId)` — the referring affiliate, following SliceWP's naming for integrations. |
 | `slicewp_integration_supports_yatra` | filter | `(array $supports)` — what the Yatra integration supports in SliceWP. Default: `commission_types` = `['sale']`. |
 
+### Pro: Private Trips (3.3.1)
+
+| Hook | Type | Purpose |
+| --- | --- | --- |
+| `yatra_private_trip_unpaid_hold_hours` | filter | `(int $hours)` — how long a private booking with nothing paid keeps its departure private. Default: the unpaid-booking expiry setting, or 24 when that is off. `0` = only paid private bookings hold a departure. |
+| `yatra_private_trip_holds_departure` | filter | `(bool $holds, object $row)` — whether this private booking (`id`, `travel_date`, `meta`, `payment_status`, `amount_paid`, `created_at`) makes its departure private right now. |
+
 ### Pro: Itinerary Downloader
 
 | Hook | Type | Purpose |
