@@ -21,7 +21,7 @@ This is the operator-facing release log for Yatra Free and Yatra Pro. The canoni
 
 ## Yatra Free
 
-### 3.3.1 — 29 November 2026
+### 3.3.1 — 4 December 2026
 
 Fix release after a full review of 3.3.0. Safe to update; update Yatra Pro to 3.3.1 too (either order).
 
@@ -509,7 +509,7 @@ For 2.x changelog entries, see the plugin's [GitHub releases](https://github.com
 
 ## Yatra Pro
 
-### 3.3.1 — 29 November 2026
+### 3.3.1 — 4 December 2026
 
 - **Private Trips**: an unpaid private booking keeps the departure private for the unpaid-booking expiry time (24 hours when that is off), and for good once a payment is received — an unpaid Pay Later or cheque booking no longer closes a departure for ever. Not offered in a Multi-Trip Cart checkout; two checkouts of the same departure at once can't both get through. See [Private Trips](/modules/private-trips).
 - **Midtrans**: a total with cents is recorded as paid in full (it stayed "partly paid" by less than one rupiah).
